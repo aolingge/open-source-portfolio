@@ -423,7 +423,11 @@ function App() {
                   <li key={detail}>{detail}</li>
                 ))}
               </ul>
-              <a className="button button--ghost" href={offer.href}>
+              <a
+                className="button button--ghost"
+                href={offer.href}
+                aria-label={`${t.services.cta}${locale === 'en' ? ': ' : '：'}${offer.title}`}
+              >
                 {t.services.cta}
               </a>
             </article>

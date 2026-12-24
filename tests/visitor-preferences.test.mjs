@@ -102,3 +102,53 @@ for (const reducedMotion of ['reduce', 'no-preference']) {
     }
   })
 }
+
+for (const locale of ['en', 'zh-CN']) {
+  const savedChoice = locale === 'zh-CN' ? key => localStorage.setItem(key, 'zh') : undefined
+
+  test(`the decorative terminal stays clear of visible hero text and controls (${locale})`, async t => {
+    const page = await openPage(t, { reducedMotion: 'reduce' }, savedChoice)
+    await expectLocale(page, locale)
+    for (const viewport of [{ width: 320, height: 568 }, { width: 1024, height: 600 }, { width: 1280, height: 720 }]) {
+      await page.setViewportSize(viewport)
+      const obscured = await page.evaluate(() => {
+        const terminal = document.querySelector('.terminal').getBoundingClientRect()
+        const overlaps = r => r.left < terminal.right && r.right > terminal.left
+          && r.top < terminal.bottom && r.bottom > terminal.top
+        return [...document.querySelectorAll('.hero__content h1, .hero__content p, .hero__content a')]
+          .filter(el => {
+            if (el.matches('a')) return overlaps(el.getBoundingClientRect())
+            const range = document.createRange()
+            range.selectNodeContents(el)
+            return [...range.getClientRects()].some(overlaps)
+          })
+          .map(el => el.tagName + '.' + el.className)
+      })
+      assert.deepEqual(obscured, [], `hero overlap at ${viewport.width}px: ${obscured.join(', ')}`)
+    }
+  })
+
+  test(`a narrow viewport with enlarged text does not require horizontal scrolling (${locale})`, async t => {
+    const page = await openPage(t, { viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' }, savedChoice)
+    await expectLocale(page, locale)
+    await page.addStyleTag({ content: ':root { font-size: 200% }' })
+    const { width, scrollWidth } = await page.evaluate(() => ({
+      width: document.documentElement.clientWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+    }))
+    assert.equal(scrollWidth, width)
+  })
+
+  test(`service links are identifiable without their surrounding card text (${locale})`, async t => {
+    const page = await openPage(t, {}, savedChoice)
+    await expectLocale(page, locale)
+    const offers = page.locator('.offer')
+    assert.ok(await offers.count() > 1)
+    for (const offer of await offers.all()) {
+      const title = await offer.getByRole('heading', { level: 3 }).innerText()
+      const caption = await offer.getByRole('link').innerText()
+      assert.equal(await offers.getByRole('link', { name: title }).count(), 1, title)
+      assert.equal(await offer.getByRole('link', { name: caption }).count(), 1, caption)
+    }
+  })
+}

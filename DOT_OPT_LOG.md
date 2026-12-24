@@ -11,3 +11,8 @@
   - Independently repeated from a new complete source snapshot using npm ci --offline --ignore-scripts --no-audit --fund=false: clean install (154 packages), npm run lint, npm test (build plus 5/5 Chromium tests), and node --check tests/visitor-preferences.test.mjs all passed. git diff --check passed in the reviewed checkout.
   - Execution used Node 24.24.0, npm 11.21.3, Chromium 158.0.8127.0 (CHROMIUM_PATH), and playwright-core 1.66.1. The repository's hosted Node 22 workflow was not invoked. No deployed-site, other browser engine, or live-account test was run.
 - Next: review the isolated diff, avoid overlapping open PRs, and investigate only reproducible remaining issues using local synthetic inputs. No main update, deployment, release, CI edit or deletion.
+
+## 2026-12-25 — Layout and accessible link labels
+- Replaced overlapping hero positioning with responsive grid; long text wraps on narrow screens.
+- Added distinct accessible names for service links in both languages.
+- Verification: npm ci (offline), lint, production build, 11/11 browser tests (six new regressions), 28 layout observations, syntax and diff checks passed. PR #13 patch remains applicable; dependencies and deployment unchanged. Chromium only.
