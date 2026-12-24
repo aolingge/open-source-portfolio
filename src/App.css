@@ -578,3 +578,24 @@ footer a {
     flex-direction: column;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__content,
+  .hero__media {
+    animation: none;
+  }
+
+  .nav a,
+  .language-toggle,
+  .button,
+  .project {
+    transition: none;
+  }
+
+  .nav a:hover,
+  .language-toggle:hover,
+  .button:hover,
+  .project:hover {
+    transform: none;
+  }
+}

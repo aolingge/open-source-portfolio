@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 
 type Locale = 'en' | 'zh'
@@ -305,10 +305,29 @@ const content: Record<Locale, Content> = {
   },
 }
 
+const localeStorageKey = 'open-source-portfolio.locale'
+
+function readLocale(): Locale {
+  try {
+    return window.localStorage.getItem(localeStorageKey) === 'zh' ? 'zh' : 'en'
+  } catch {
+    return 'en'
+  }
+}
+
 function App() {
-  const [locale, setLocale] = useState<Locale>('en')
+  const [locale, setLocale] = useState<Locale>(readLocale)
   const t = content[locale]
-  const otherLocale = useMemo<Locale>(() => (locale === 'en' ? 'zh' : 'en'), [locale])
+
+  function toggleLocale() {
+    const nextLocale: Locale = locale === 'en' ? 'zh' : 'en'
+    setLocale(nextLocale)
+    try {
+      window.localStorage.setItem(localeStorageKey, nextLocale)
+    } catch {
+      // Storage can be disabled or full; switching still works for this visit.
+    }
+  }
 
   useEffect(() => {
     document.documentElement.lang = locale === 'en' ? 'en' : 'zh-CN'
@@ -346,7 +365,7 @@ function App() {
           <button
             type="button"
             className="language-toggle"
-            onClick={() => setLocale(otherLocale)}
+            onClick={toggleLocale}
             aria-label={locale === 'en' ? 'Switch to Chinese' : '切换到英文'}
           >
             {locale === 'en' ? '中文' : 'EN'}
