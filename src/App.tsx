@@ -366,7 +366,7 @@ function App() {
             type="button"
             className="language-toggle"
             onClick={toggleLocale}
-            aria-label={locale === 'en' ? 'Switch to Chinese' : '切换到英文'}
+            aria-label={locale === 'en' ? '中文 (Switch to Chinese)' : 'EN（切换到英文）'}
           >
             {locale === 'en' ? '中文' : 'EN'}
           </button>

@@ -21,3 +21,8 @@
 - Pushing to `main` still installs dependencies and builds the site; only a manual `workflow_dispatch` can configure Pages, upload its artifact, and enter the `github-pages` deployment job. Existing action pins, permissions and protection are untouched.
 - To release intentionally: Actions → Deploy GitHub Pages → Run workflow → choose `main`. No release was triggered to test this policy.
 - Verification: actionlint 1.7.12; six local event/build scenarios; compatibility with workflow-update PRs #8 and #9 in both orders; unchanged app lint, production build and 11/11 offline Chromium tests on the original and candidate. The workflow does not run on `pull_request`.
+
+## 2026-12-25 — Visible language-switch labels in accessible names
+- The language button's accessible name starts with its actual caption (`中文` or `EN`) and keeps its localized explanation. Captions, profile content and the manual-only Pages workflow are unchanged.
+- Revalidated on gated main `951a540b299e495b8edbbdbed12884633b570372`: original lint/build and all 11 browser tests passed; the two added tests failed specifically because their accessible names lacked the visible captions. With the one-line fix, lint, TypeScript/Vite build, syntax check and 13/13 offline Chromium tests passed, including Enter activation and retained keyboard focus.
+- PR #13 remains compatible in both patch orders; the combined local build and all 13 browser tests also passed. No live website, deployment, speech-input device or hosted CI was invoked for this candidate.
