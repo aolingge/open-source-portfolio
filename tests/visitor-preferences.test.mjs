@@ -106,6 +106,18 @@ for (const reducedMotion of ['reduce', 'no-preference']) {
 for (const locale of ['en', 'zh-CN']) {
   const savedChoice = locale === 'zh-CN' ? key => localStorage.setItem(key, 'zh') : undefined
 
+  test(`the language button can be found by its visible label and keeps keyboard focus (${locale})`, async t => {
+    const page = await openPage(t, {}, savedChoice)
+    await expectLocale(page, locale)
+    const control = page.locator('.language-toggle')
+    const visibleLabel = (await control.innerText()).trim()
+    const namedButton = page.getByRole('button', { name: visibleLabel })
+    assert.equal(await control.and(namedButton).count(), 1, `button name must include "${visibleLabel}"`)
+    await namedButton.press('Enter')
+    await expectLocale(page, locale === 'en' ? 'zh-CN' : 'en')
+    assert.ok(await control.evaluate(button => button === document.activeElement))
+  })
+
   test(`the decorative terminal stays clear of visible hero text and controls (${locale})`, async t => {
     const page = await openPage(t, { reducedMotion: 'reduce' }, savedChoice)
     await expectLocale(page, locale)
