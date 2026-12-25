@@ -1,11 +1,19 @@
 main {
   min-height: 100svh;
+  overflow-wrap: anywhere;
   background: var(--paper);
 }
 
 .hero {
+  --hero-gutter: clamp(20px, 7vw, 96px);
   position: relative;
+  display: grid;
+  grid-template-areas: 'nav nav' 'copy media';
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(40px, 6vw, 88px);
   min-height: 92svh;
+  padding-inline: var(--hero-gutter);
   overflow: hidden;
   color: var(--ink);
   background:
@@ -22,8 +30,10 @@ main {
 }
 
 .nav {
+  grid-area: nav;
   position: relative;
   z-index: 2;
+  margin-inline: calc(0px - var(--hero-gutter));
   display: flex;
   justify-content: flex-end;
   gap: 10px;
@@ -73,10 +83,12 @@ main {
 }
 
 .hero__content {
+  grid-area: copy;
+  align-self: start;
   position: relative;
   z-index: 2;
-  width: min(760px, calc(100% - 40px));
-  margin: clamp(60px, 11vh, 128px) 0 0 clamp(20px, 7vw, 96px);
+  min-width: 0;
+  margin: clamp(60px, 11vh, 128px) 0 56px;
   animation: rise 720ms ease both;
 }
 
@@ -94,7 +106,7 @@ h1 {
   margin: 0;
   color: var(--ink);
   font-family: Fraunces, Georgia, serif;
-  font-size: clamp(4.25rem, 11vw, 9.2rem);
+  font-size: clamp(4.25rem, 9vw, 9.2rem);
   font-weight: 800;
   line-height: 0.84;
 }
@@ -167,12 +179,14 @@ h3 {
 }
 
 .hero__media {
-  position: absolute;
-  right: clamp(22px, 7vw, 104px);
-  bottom: clamp(80px, 9vw, 130px);
+  grid-area: media;
+  align-self: end;
+  justify-self: end;
+  position: relative;
   z-index: 1;
-  width: min(42vw, 560px);
-  min-width: 300px;
+  width: min(100%, 560px);
+  min-width: 0;
+  margin: 40px 0 clamp(80px, 9vw, 130px);
   transform: rotate(-2deg);
   animation: floatIn 940ms 180ms ease both;
 }
@@ -509,6 +523,10 @@ footer a {
 
 @media (max-width: 900px) {
   .hero {
+    --hero-gutter: 20px;
+    grid-template-areas: 'nav' 'copy' 'media';
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
     min-height: 840px;
     background:
       linear-gradient(180deg, rgba(243, 247, 242, 0.96), rgba(243, 247, 242, 0.9) 58%, rgba(243, 247, 242, 0.62)),
@@ -521,7 +539,7 @@ footer a {
   }
 
   .hero__content {
-    margin-top: 38px;
+    margin: 38px 0 0;
   }
 
   .hero__content h1 {
@@ -533,10 +551,8 @@ footer a {
   }
 
   .hero__media {
-    right: 20px;
-    bottom: 76px;
-    width: calc(100% - 40px);
-    min-width: 0;
+    width: 100%;
+    margin: 40px 0 76px;
   }
 
   .signals,
@@ -576,5 +592,26 @@ footer a {
 
   footer {
     flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__content,
+  .hero__media {
+    animation: none;
+  }
+
+  .nav a,
+  .language-toggle,
+  .button,
+  .project {
+    transition: none;
+  }
+
+  .nav a:hover,
+  .language-toggle:hover,
+  .button:hover,
+  .project:hover {
+    transform: none;
   }
 }
