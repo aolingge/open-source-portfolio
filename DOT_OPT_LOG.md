@@ -16,3 +16,8 @@
 - Replaced overlapping hero positioning with responsive grid; long text wraps on narrow screens.
 - Added distinct accessible names for service links in both languages.
 - Verification: npm ci (offline), lint, production build, 11/11 browser tests (six new regressions), 28 layout observations, syntax and diff checks passed. PR #13 patch remains applicable; dependencies and deployment unchanged. Chromium only.
+
+## 2026-12-25 — Make GitHub Pages publication manual
+- Pushing to `main` still installs dependencies and builds the site; only a manual `workflow_dispatch` can configure Pages, upload its artifact, and enter the `github-pages` deployment job. Existing action pins, permissions and protection are untouched.
+- To release intentionally: Actions → Deploy GitHub Pages → Run workflow → choose `main`. No release was triggered to test this policy.
+- Verification: actionlint 1.7.12; six local event/build scenarios; compatibility with workflow-update PRs #8 and #9 in both orders; unchanged app lint, production build and 11/11 offline Chromium tests on the original and candidate. The workflow does not run on `pull_request`.
