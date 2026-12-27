@@ -86,9 +86,9 @@ const profileLinks = {
 const content: Record<Locale, Content> = {
   en: {
     meta: {
-      title: 'Aolingge | AI Agent Tooling Portfolio',
+      title: 'Aolingge | Language Learning & AI Developer Tools',
       description:
-        "Aolingge's bilingual portfolio for AI-agent safety tools, MCP diagnostics, release proof, and local-first delivery workflows.",
+        "Aolingge's bilingual portfolio of language-learning apps, German study resources, AI courses, and local-first developer tools for AI-agent workflows.",
     },
     nav: {
       services: 'Services',
@@ -98,9 +98,9 @@ const content: Record<Locale, Content> = {
     },
     profile: {
       name: 'Aolingge',
-      role: 'Full-stack Developer',
+      role: 'Language Learning & Developer Tools',
       headline:
-        'Building local-first safety tools, repo doctors, and delivery workflows for AI-agent-era software.',
+        'Building language-learning apps, practical AI courses, and local-first tools for AI-agent workflows.',
       location: 'Chongqing University · China',
       email: profileLinks.email,
       github: profileLinks.github,
@@ -117,14 +117,14 @@ const content: Record<Locale, Content> = {
       contact: 'Contact',
     },
     signals: [
-      { value: '30s', label: 'Readable project entry points and proof-first README structure' },
-      { value: 'CLI', label: 'TypeScript tools for repo safety, MCP configs, and release evidence' },
-      { value: 'OSS', label: 'Public projects with clear contribution and verification paths' },
+      { value: 'LANG', label: 'Language-learning apps, from bilingual subtitles and German captions to A1–C1 study maps' },
+      { value: 'AI', label: 'An introduction to AI in Chinese: interactive courses, a PDF textbook and annotated notebooks' },
+      { value: 'OSS', label: 'Local-first developer tools for repo safety, MCP configs and release evidence' },
     ],
     intro: {
-      title: 'Small tools and audits for safer releases.',
+      title: 'Language learning and AI tools, built to be used.',
       body:
-        'I build practical scanners and workflow kits for developers shipping with coding agents, MCP servers, GitHub Actions, and automation-heavy repositories.',
+        'I build apps and study resources for learning languages, from bilingual video subtitles to German learning maps, plus local-first scanners, repo doctors and workflow kits for developers shipping with coding agents and MCP servers.',
     },
     services: {
       eyebrow: 'Services',
@@ -155,6 +155,56 @@ const content: Record<Locale, Content> = {
     },
     projects: [
       {
+        title: 'YT Dual Subs',
+        tag: 'Language Learning',
+        summary:
+          'Bilingual subtitles for YouTube and Bilibili with word highlighting, hover lookup, sentence replay, saved phrases and subtitle export.',
+        stack: ['Browser Extension', 'JavaScript', 'YouTube · Bilibili'],
+        href: 'https://github.com/aolingge/yt-dual-subs',
+        proof: 'Install',
+        proofHref: 'https://github.com/aolingge/yt-dual-subs#install',
+      },
+      {
+        title: 'DeutschOverlay',
+        tag: 'German Captions',
+        summary:
+          'A Windows 11 overlay that turns German speech into live captions and translates English or Chinese audio into German, with a local offline mode.',
+        stack: ['Python', 'Windows 11', 'Speech'],
+        href: 'https://github.com/aolingge/DeutschOverlay',
+        proof: 'Download & setup',
+        proofHref: 'https://github.com/aolingge/DeutschOverlay#下载与安装',
+      },
+      {
+        title: 'deutsch-lernen',
+        tag: 'German Study Map',
+        summary:
+          'A1–C1 German study routes, exam preparation and everyday-German resources for Chinese speakers, with a filterable online resource hub.',
+        stack: ['Astro', 'Web', 'A1–C1'],
+        href: 'https://github.com/aolingge/deutsch-lernen',
+        proof: 'Study routes',
+        proofHref: 'https://github.com/aolingge/deutsch-lernen/blob/main/docs/README.md',
+      },
+      {
+        title: 'deutschcode',
+        tag: 'AI Course',
+        summary:
+          'An introduction to AI in Chinese: 29 interactive lessons, a 224-page PDF textbook and 59 annotated lab notebooks that run locally.',
+        stack: ['Jupyter', 'Python', '中文教材'],
+        href: 'https://github.com/aolingge/deutschcode',
+        proof: 'Course guide',
+        proofHref: 'https://github.com/aolingge/deutschcode#readme',
+      },
+      {
+        title: 'qingjian-german',
+        tag: 'German Input Method',
+        summary:
+          'A fork of the Qingjian input method that adds Chinese–German definitions, CEFR vocabulary levels and glossary build tools.',
+        stack: ['Rust', 'Fork', 'Glossary'],
+        href: 'https://github.com/aolingge/qingjian-german',
+        proof: 'German extension',
+        proofHref: 'https://github.com/aolingge/qingjian-german/blob/german/german/README.md',
+      },
+      {
         title: 'Agent Secret Guard',
         tag: 'Security Automation',
         summary:
@@ -184,6 +234,36 @@ const content: Record<Locale, Content> = {
         proof: 'Readiness scan',
         proofHref: 'https://github.com/aolingge/agent-reliability-kit#readme',
       },
+      {
+        title: 'Agent Run Trace Pack',
+        tag: 'Agent Audit Trail',
+        summary:
+          'Wraps a local coding-agent command to record redacted output, exit status and Git state, then produces JSON, Markdown and HTML reports for review.',
+        stack: ['TypeScript', 'CLI', 'Reports'],
+        href: 'https://github.com/aolingge/agent-run-trace-pack',
+        proof: 'Quick start',
+        proofHref: 'https://github.com/aolingge/agent-run-trace-pack#quick-start',
+      },
+      {
+        title: 'Agent Secret Guard Action',
+        tag: 'GitHub Action',
+        summary:
+          'A versioned GitHub Actions wrapper for Agent Secret Guard with configurable scan paths, severity thresholds and text, JSON or SARIF output.',
+        stack: ['JavaScript', 'GitHub Actions', 'SARIF'],
+        href: 'https://github.com/aolingge/agent-secret-guard-action',
+        proof: 'Workflow example',
+        proofHref: 'https://github.com/aolingge/agent-secret-guard-action#quick-start',
+      },
+      {
+        title: 'feiyu-assistant',
+        tag: 'Assistant Plugin',
+        summary:
+          'A Bilibili assistant plugin for DSH that gathers video material and subtitles, keeps personal notes and previews account actions before they run.',
+        stack: ['JavaScript', 'DSH Plugin', 'Bilibili'],
+        href: 'https://github.com/aolingge/feiyu-assistant',
+        proof: 'README',
+        proofHref: 'https://github.com/aolingge/feiyu-assistant#readme',
+      },
     ],
     process: {
       eyebrow: 'Process',
@@ -201,8 +281,8 @@ const content: Record<Locale, Content> = {
   },
   zh: {
     meta: {
-      title: 'Aolingge | AI Agent 工具作品集',
-      description: 'Aolingge 的双语作品集，展示 AI Agent 仓库安全、MCP 诊断、发布证据和本地优先交付工作流。',
+      title: 'Aolingge | 语言学习与 AI 开发工具',
+      description: 'Aolingge 的双语作品集：展示语言学习应用、德语学习资源、中文 AI 课程和面向 AI Agent 工作流的本地优先开发工具。',
     },
     nav: {
       services: '服务',
@@ -212,8 +292,8 @@ const content: Record<Locale, Content> = {
     },
     profile: {
       name: 'Aolingge',
-      role: '全栈开发者',
-      headline: '构建面向 AI Agent 时代的本地优先安全工具、仓库医生和可验证交付流程。',
+      role: '语言学习与开发工具',
+      headline: '做语言学习应用、实用的 AI 课程，以及面向 AI Agent 工作流的本地优先工具。',
       location: '重庆大学 · 中国',
       email: profileLinks.email,
       github: profileLinks.github,
@@ -230,14 +310,14 @@ const content: Record<Locale, Content> = {
       contact: '联系我',
     },
     signals: [
-      { value: '30s', label: '让项目入口、README 和验证证据在半分钟内说清楚' },
-      { value: 'CLI', label: '围绕仓库安全、MCP 配置和发布证据的 TypeScript 工具' },
-      { value: 'OSS', label: '公开项目配套清晰的贡献入口和验证路径' },
+      { value: 'LANG', label: '从双语字幕、德语实时字幕到 A1–C1 学习路线的语言学习应用' },
+      { value: 'AI', label: '中文人工智能导论：交互式课程、PDF 教材和带详细注释的实验副本' },
+      { value: 'OSS', label: '面向仓库安全、MCP 配置和发布证据的本地优先开发工具' },
     ],
     intro: {
-      title: '用小工具和审计让发布更稳。',
+      title: '语言学习与 AI 工具，做出来就要能用。',
       body:
-        '我关注 coding agent、MCP 服务器、GitHub Actions 和本地自动化仓库的发布质量，把容易失控的流程整理成能重复运行、能审查、能交付的工具。',
+        '我做语言学习应用和学习资料：从双语视频字幕到德语学习路线图；也做面向开发者的本地优先工具：检查 AI Agent 仓库、MCP 配置和发布证据。',
     },
     services: {
       eyebrow: 'Services',
@@ -267,6 +347,51 @@ const content: Record<Locale, Content> = {
     },
     projects: [
       {
+        title: 'YT Dual Subs',
+        tag: '语言学习',
+        summary: '在 YouTube 和 Bilibili 上同时显示原文与译文，支持单词高亮、悬停查词、难句重播、表达收藏和字幕导出。',
+        stack: ['浏览器扩展', 'JavaScript', 'YouTube · Bilibili'],
+        href: 'https://github.com/aolingge/yt-dual-subs',
+        proof: '安装',
+        proofHref: 'https://github.com/aolingge/yt-dual-subs#install',
+      },
+      {
+        title: 'DeutschOverlay',
+        tag: '德语字幕',
+        summary: '在 Windows 11 上为电脑播放声显示德语实时字幕，支持德语原文以及英语/中文翻译成德语，可离线使用本地模式。',
+        stack: ['Python', 'Windows 11', '语音'],
+        href: 'https://github.com/aolingge/DeutschOverlay',
+        proof: '下载与设置',
+        proofHref: 'https://github.com/aolingge/DeutschOverlay#下载与安装',
+      },
+      {
+        title: 'deutsch-lernen',
+        tag: '德语学习地图',
+        summary: '面向中文学习者的 A1–C1 德语学习路线、考试准备与德国生活资源，配套可筛选的在线资源站。',
+        stack: ['Astro', 'Web', 'A1–C1'],
+        href: 'https://github.com/aolingge/deutsch-lernen',
+        proof: '学习路线',
+        proofHref: 'https://github.com/aolingge/deutsch-lernen/blob/main/docs/README.md',
+      },
+      {
+        title: 'deutschcode',
+        tag: 'AI 课程',
+        summary: '中文人工智能导论学习项目：29 堂交互式课程、224 页 PDF 教材和 59 份带详细中文注释的实验副本。',
+        stack: ['Jupyter', 'Python', '中文教材'],
+        href: 'https://github.com/aolingge/deutschcode',
+        proof: '使用手册',
+        proofHref: 'https://github.com/aolingge/deutschcode#readme',
+      },
+      {
+        title: 'qingjian-german',
+        tag: '德语输入法',
+        summary: '基于青简输入法的德语扩展 fork：汉德释义、CEFR 词汇等级、词库生成工具，以及构建与验证文档。',
+        stack: ['Rust', 'Fork', '词库'],
+        href: 'https://github.com/aolingge/qingjian-german',
+        proof: '德语扩展',
+        proofHref: 'https://github.com/aolingge/qingjian-german/blob/german/german/README.md',
+      },
+      {
         title: 'Agent Secret Guard',
         tag: '安全自动化',
         summary: '5 分钟扫描 AI Agent 仓库、MCP 配置、本地自动化笔记和 GitHub Actions 权限风险。',
@@ -292,6 +417,33 @@ const content: Record<Locale, Content> = {
         href: 'https://github.com/aolingge/agent-reliability-kit',
         proof: '准备度扫描',
         proofHref: 'https://github.com/aolingge/agent-reliability-kit#readme',
+      },
+      {
+        title: 'Agent Run Trace Pack',
+        tag: 'Agent 执行记录',
+        summary: '包装本地编码 Agent 命令，记录脱敏输出、退出状态与 Git 状态，并生成便于审查的 JSON、Markdown 和 HTML 报告。',
+        stack: ['TypeScript', 'CLI', '报告'],
+        href: 'https://github.com/aolingge/agent-run-trace-pack',
+        proof: '快速开始',
+        proofHref: 'https://github.com/aolingge/agent-run-trace-pack#quick-start',
+      },
+      {
+        title: 'Agent Secret Guard Action',
+        tag: 'GitHub Action',
+        summary: '把 Agent Secret Guard 接入 GitHub Actions 的版本化封装，支持配置扫描路径、严重度阈值以及文本、JSON、SARIF 输出。',
+        stack: ['JavaScript', 'GitHub Actions', 'SARIF'],
+        href: 'https://github.com/aolingge/agent-secret-guard-action',
+        proof: '工作流示例',
+        proofHref: 'https://github.com/aolingge/agent-secret-guard-action#quick-start',
+      },
+      {
+        title: 'feiyu-assistant',
+        tag: '助手插件',
+        summary: 'DSH 的 B 站助手插件：汇总视频资料与字幕、保存个人记录，账号写操作先预览再确认执行。',
+        stack: ['JavaScript', 'DSH 插件', 'Bilibili'],
+        href: 'https://github.com/aolingge/feiyu-assistant',
+        proof: '项目说明',
+        proofHref: 'https://github.com/aolingge/feiyu-assistant#readme',
       },
     ],
     process: {
